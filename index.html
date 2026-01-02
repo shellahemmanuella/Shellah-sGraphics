@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shellah's Graphic Designs</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: Arial, sans-serif;
+    }
+    h2 {
+      margin-bottom: 40px;
+    }
+    .gallery-card img {
+      cursor: pointer;
+      transition: transform 0.5s ease;
+    }
+    .gallery-card img:hover {
+      transform: scale(1.05);
+    }
+    .carousel-inner {
+      padding-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GRAPHIC DESIGNS GALLERY -->
+  <section id="gallery" class="py-5">
+    <div class="container">
+      <h2 class="text-center">My Graphic Designs</h2>
+
+      <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+          <!-- NEW YEAR CARD -->
+          <div class="carousel-item active">
+            <div class="row justify-content-center">
+              <div class="col-md-6">
+                <div class="card shadow-sm gallery-card">
+                  <img src="Images/gg3.jpg" class="d-block w-100 gallery-img" alt="New Year 2026 Card" 
+                       data-bs-toggle="modal" data-bs-target="#lightboxModal" 
+                       data-img="Images/gg3.jpg" 
+                       data-title="New Year 2025 Card" 
+                       data-desc="A colorful New Year card designed with Photoshop.">
+                  <div class="card-body text-center">
+                    <h5 class="card-title">New Year 2026 Card</h5>
+                    <p class="card-text">A colorful New Year card designed with Photoshop.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHRISTMAS CARD -->
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+              <div class="col-md-6">
+                <div class="card shadow-sm gallery-card">
+                  <img src="Images/g4.jpeg" class="d-block w-100 gallery-img" alt="Christmas Card" 
+                       data-bs-toggle="modal" data-bs-target="#lightboxModal" 
+                       data-img="Images/g4.jpeg" 
+                       data-title="Christmas Card" 
+                       data-desc="A festive Christmas card created in Illustrator.">
+                  <div class="card-body text-center">
+                    <h5 class="card-title">Christmas Card</h5>
+                    <p class="card-text">A festive Christmas card created in Illustrator.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BIRTHDAY CARD -->
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+              <div class="col-md-6">
+                <div class="card shadow-sm gallery-card">
+                  <img src="Images/g9.jpeg" class="d-block w-100 gallery-img" alt="Birthday Card" 
+                       data-bs-toggle="modal" data-bs-target="#lightboxModal" 
+                       data-img="Images/g9.jpeg" 
+                       data-title="Birthday Card" 
+                       data-desc="A cheerful birthday card design.">
+                  <div class="card-body text-center">
+                    <h5 class="card-title">Birthday Card</h5>
+                    <p class="card-text">A cheerful birthday card design.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ARTIST POSTER -->
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+              <div class="col-md-6">
+                <div class="card shadow-sm gallery-card">
+                  <img src="Images/g11.jpeg" class="d-block w-100 gallery-img" alt="Artist Poster" 
+                       data-bs-toggle="modal" data-bs-target="#lightboxModal" 
+                       data-img="Images/g11.jpeg" 
+                       data-title="Artist Poster" 
+                       data-desc="A modern poster design for an art event.">
+                  <div class="card-body text-center">
+                    <h5 class="card-title">Artist Poster</h5>
+                    <p class="card-text">A modern poster design for an art event.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Carousel Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="lightboxTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img src="" id="lightboxImage" class="img-fluid" alt="">
+          <p class="mt-3" id="lightboxDesc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Lightbox Script -->
+  <script>
+    document.querySelectorAll('.gallery-img').forEach(img => {
+      img.addEventListener('click', () => {
+        document.getElementById('lightboxImage').src = img.dataset.img;
+        document.getElementById('lightboxTitle').textContent = img.dataset.title;
+        document.getElementById('lightboxDesc').textContent = img.dataset.desc;
+      });
+    });
+  </script>
+
+</body>
+</html>
